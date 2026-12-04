@@ -1,14 +1,15 @@
 {
   "name": "blog-api-postgres",
   "version": "4.0.0",
-  "description": "Blog — Express + EJS + Neon + Google OAuth + Local Auth + Rate Limiting",
+  "description": "Blog \u2014 Express + EJS + Neon + Google OAuth + Local Auth + Rate Limiting",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
     "db:init": "node db/init.js",
-    "db:migrate": "node db/migrate.js"
+    "db:migrate": "node db/migrate.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18.x"

@@ -8,29 +8,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/styles/main.css"/>
 </head>
-<body>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-title">✦ Digital Drift</a>
+      <a class="header-link" href="/auth/register">Create an account <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container auth-container" id="main">
+    <div class="auth-layout">
     <div class="auth-card">
-      <div class="auth-icon">✦</div> 
+      <p class="eyebrow auth-eyebrow"><span aria-hidden="true">✦</span> Your next chapter</p>
       <h1 class="auth-title">Welcome back</h1>
       <p class="auth-sub">Sign in to write and manage your posts</p>
 
       <% if (error) { %>
-        <div class="auth-error"><%= error %></div>
+        <div class="auth-error" role="alert"><%= error %></div>
       <% } %>
       <% if (info) { %>
-        <div class="auth-info"><%= info %></div>
+        <div class="auth-info" role="status"><%= info %></div>
       <% } %>
 
       <!-- ── Google OAuth ── -->
       <a class="btn btn-google btn-google-large" href="/auth/google">
-        <svg width="20" height="20" viewBox="0 0 48 48">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
           <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
@@ -50,10 +53,10 @@
             placeholder="you@example.com" required autocomplete="email"/>
         </div>
         <div class="field-group">
-          <label for="password">
-            Password
-            <button type="button" class="show-pwd-btn" onclick="togglePwd('password', this)">Show</button>
-          </label>
+          <div class="field-label">
+            <label for="password">Password</label>
+            <button type="button" class="show-pwd-btn" aria-controls="password" aria-pressed="false" aria-label="Show password" onclick="togglePwd('password', this)">Show</button>
+          </div>
           <input id="password" type="password" name="password"
             placeholder="Your password" required autocomplete="current-password"/>
         </div>
@@ -65,13 +68,15 @@
       </p>
 
       <p class="auth-note">
-        Anyone can read posts. Sign in only to create or manage your own posts.
+        Your posts stay connected to your account.
       </p>
+    </div>
+    <%- include("partials/auth-scene") %>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>Built with Express · EJS · Neon · Google OAuth 🌸</p>
+    <p>Digital Drift <span aria-hidden="true">✦</span> A home for your words.</p>
   </footer>
 
   <script>
@@ -80,6 +85,8 @@
       const show  = input.type === "password";
       input.type  = show ? "text" : "password";
       btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-pressed", String(show));
+      btn.setAttribute("aria-label", (show ? "Hide " : "Show ") + (id === "confirm_password" ? "confirm password" : "password"));
     }
   </script>
 </body>
