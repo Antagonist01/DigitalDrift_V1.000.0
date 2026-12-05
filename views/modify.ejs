@@ -8,8 +8,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/styles/main.css"/>
 </head>
-<body>
+<body class="editor-page">
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-title">← Back to Blog</a>
@@ -25,8 +26,9 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container editor-container" id="main">
     <div class="form-card">
+      <p class="eyebrow">Your writing space</p>
       <h1 class="form-heading"><%= heading %></h1>
 
       <form method="POST" action="<%= post ? '/posts/' + post.id : '/posts' %>" class="post-form">
@@ -42,16 +44,18 @@
             placeholder="Write something amazing…"
             required><%= post ? post.content : '' %></textarea>
         </div>
+        <div class="editor-actions">
         <div class="author-note">
           ✦ Publishing as <strong><%= user.display_name %></strong>
         </div>
-        <button class="btn btn-submit" type="submit"><%= submit %></button>
+        <button class="btn btn-submit" type="submit"><%= submit %> <span aria-hidden="true">↗</span></button>
+        </div>
       </form>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>Built with Express · EJS · Neon · Google OAuth 🌸</p>
+    <p>Digital Drift <span aria-hidden="true">✦</span> A home for your words.</p>
   </footer>
 
 </body>

@@ -2,6 +2,14 @@
 
 A clean, responsive blog with persistent PostgreSQL storage via **Neon** (free, forever tier — no credit card required), deployable to **Vercel** in minutes.
 
+## Design update
+
+The sign-in and registration screens retain Digital Drift's cream, pink and blue palette, Cormorant Garamond and DM Sans. Added a split editorial layout on desktop, full-size email/password fields, accessible password visibility controls, and reduced-motion support. The journal has a clearer introduction and the post editor now uses the available width. Google/email form destinations, sessions, ownership checks and database code are unchanged.
+
+Validation: `npm test` checks template escaping, ownership controls and form destinations. Browser checks cover desktop/tablet/mobile layouts, native form submission, password visibility, password rules, status messages and reduced motion with synthetic data.
+
+By **Codex (GPT-6; reasoning: not exposed)**.
+
 ---
 
 ## Why Neon instead of AWS RDS / Azure SQL?
