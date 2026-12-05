@@ -207,10 +207,6 @@ body::after {
   color: var(--text-mid);
   line-height: 1.8;
   margin-bottom: 24px;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .post-actions {

@@ -10,6 +10,8 @@ Validation: `npm test` checks template escaping, ownership controls and form des
 
 By **Codex (GPT-6; reasoning: not exposed)**.
 
+Journal cards now display the full post, preserving paragraph breaks and wrapping long text on narrow screens. By **Codex (GPT-6.2 Sol; reasoning: not exposed)**.
+
 ---
 
 ## Why Neon instead of AWS RDS / Azure SQL?
